@@ -49,4 +49,13 @@ jobs:
         sudo docker run --rm -i hadolint/hadolint < Dockerfile
         cat Dockerfile
         sudo docker build -t sampleapp .
-        sudo trivy image sampleapp
+        # sudo trivy image sampleapp
+    - name: Run Trivy vulnerability scanner
+      uses: aquasecurity/trivy-action@v0.36.0
+      with:
+            image-ref: 'sampleapp'
+            format: 'table'
+            exit-code: '1'
+            ignore-unfixed: true
+            vuln-type: 'os,library'
+            severity: 'CRITICAL,HIGH'
