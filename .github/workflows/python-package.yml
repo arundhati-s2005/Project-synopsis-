@@ -41,7 +41,7 @@ jobs:
 
     - uses: actions/checkout@v6
     - uses: docker/setup-buildx-action@v4
-    - name: "Hadolint"
+    - name: "Hadolint Configuration"
       run: |
         sudo apt-get update
         # sudo apt-get install docker
@@ -51,6 +51,7 @@ jobs:
         cat Dockerfile
         sudo docker build -t sampleapp .
         # sudo trivy image sampleapp
+    
     - name: Run Trivy vulnerability scanner
       uses: aquasecurity/trivy-action@v0.36.0
       with:
