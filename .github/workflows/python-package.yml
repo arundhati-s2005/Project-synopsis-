@@ -43,13 +43,14 @@ jobs:
     #     pytest
 
     - uses: docker/setup-buildx-action@v3
-
+    
     - name: Hadolint Configuration & Build
       run: |
         docker run --rm -i hadolint/hadolint < Dockerfile
         echo "--------------------Dockerfile--------------------------------------"
         cat Dockerfile
-        docker build -t sampleapp .
+        docker build --sbom=false --provenance=false -t sampleapp .
+
 
     - name: Run Trivy vulnerability scanner
       uses: aquasecurity/trivy-action@v0.36.0
