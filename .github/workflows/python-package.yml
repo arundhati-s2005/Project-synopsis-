@@ -16,7 +16,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.9"]
+        python-version: ["3.13"]
 
     steps:
     - uses: actions/checkout@v4
@@ -45,3 +45,6 @@ jobs:
         apt-get install docker
         systemctl start docker
         docker run --rm -i hadolint/hadolint < Dockerfile
+        cat Dockerfile
+        docker build -t sampleapp .
+        trivy image sampleapp
