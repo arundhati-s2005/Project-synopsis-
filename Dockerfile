@@ -5,5 +5,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 COPY app.py .
 ENV VERSION=1
 EXPOSE 8000
-USER nobody
+USER 1000
 CMD ["python", "app.py"]
