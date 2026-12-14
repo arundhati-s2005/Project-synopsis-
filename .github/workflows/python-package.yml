@@ -41,10 +41,10 @@ jobs:
 
     - name: "inststall docker"
       run: |
-        apt-get update
-        apt-get install docker
-        systemctl start docker
-        docker run --rm -i hadolint/hadolint < Dockerfile
+        sudo apt-get update
+        sudo apt-get install docker
+        sudo systemctl start docker
+        sudo docker run --rm -i hadolint/hadolint < Dockerfile
         cat Dockerfile
-        docker build -t sampleapp .
-        trivy image sampleapp
+        sudo docker build -t sampleapp .
+        sudo trivy image sampleapp
