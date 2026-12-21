@@ -52,6 +52,15 @@ jobs:
         DOCKER_BUILDKIT=0 docker build -t sampleapp .
 
 
+    - name: Debug installed Python packages
+      run: |
+        echo "----- Installed Python packages -----"
+        docker run --rm sampleapp python -m pip list
+
+        echo "----- Searching package metadata -----"
+        docker run --rm sampleapp sh -c \
+          "find / -type f \( -path '*/msgpack*.dist-info/METADATA' -o -path '*/setuptools*.dist-info/METADATA' -o -path '*/urllib3*.dist-info/METADATA' \) -print 2>/dev/null"
+
     - name: Run Trivy vulnerability scanner
       uses: aquasecurity/trivy-action@v0.36.0
       with:
