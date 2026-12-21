@@ -54,13 +54,13 @@ jobs:
 
     - name: Debug installed Python packages
       run: |
-        echo "----- Installed Python packages -----"
+        echo "----- Installed packages -----"
         docker run --rm sampleapp python -m pip list
 
         echo "----- Searching package metadata -----"
-        docker run --rm sampleapp sh -c \
-          "find / -type f \( -path '*/msgpack*.dist-info/METADATA' -o -path '*/setuptools*.dist-info/METADATA' -o -path '*/urllib3*.dist-info/METADATA' \) -print 2>/dev/null"
+        docker run --rm --user 0 --entrypoint python sampleapp -c "import os; roots=['/usr/local/lib/python3.13','/usr/lib/python3']; targets=('msgpack','setuptools','urllib3'); matches=[os.path.join(r,f) for root in roots for r,ds,fs in os.walk(root) for f in fs if f=='METADATA' and any(t in os.path.basename(r).lower() for t in targets)]; print('\n'.join(matches) if matches else 'No matching metadata files found')"
 
+    
     - name: Run Trivy vulnerability scanner
       uses: aquasecurity/trivy-action@v0.36.0
       with:
