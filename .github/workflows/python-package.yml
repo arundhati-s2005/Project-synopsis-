@@ -67,6 +67,19 @@ jobs:
                 print(p, 'NOT INSTALLED')
         "
 
+    
+    - name: Locate vulnerable Python packages
+      run: |
+        echo "----- Python environment -----"
+        docker run --rm --user 0 --entrypoint python sampleapp -m site
+
+        echo "----- Searching package directories -----"
+        docker run --rm --user 0 --entrypoint sh sampleapp -c '
+          find /usr/local/lib/python3.13 /usr/lib/python3 \
+          \( -iname "*msgpack*" -o -iname "*setuptools*" -o -iname "*urllib3*" \) \
+          -print 2>/dev/null
+        '
+        
 
     - name: Run Trivy vulnerability scanner
       uses: aquasecurity/trivy-action@v0.36.0
