@@ -96,6 +96,8 @@ jobs:
             installed_version: .InstalledVersion,
             fixed_version: .FixedVersion,
             vulnerability: .VulnerabilityID,
+            package_path: .PkgPath,
+            package_identifier: .PkgIdentifier,
             target: $result.Target,
             type: $result.Type
           }
