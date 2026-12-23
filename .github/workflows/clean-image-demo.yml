@@ -1,0 +1,27 @@
+
+name: Clean Image Security Demo
+
+on:
+  workflow_dispatch:
+
+jobs:
+  scan-clean:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build clean Docker image
+        run: |
+          docker build -f Dockerfile.clean -t clean-demo .
+
+      - name: Scan clean image with Trivy
+        uses: aquasecurity/trivy-action@v0.36.0
+        with:
+          image-ref: clean-demo
+          format: table
+          severity: UNKNOWN,LOW,MEDIUM,HIGH,CRITICAL
+          exit-code: '1'
+          ignore-unfixed: false
+          vuln-type: os,library
